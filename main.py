@@ -1,24 +1,19 @@
-#!/usr/bin/env python3
-"""Bitcoin Next Friday: One Number, One Reason — make.fun entry.
-
-Thesis: Deribit max-pain gravity lifts BTC toward $52,000, but ETF
-outflows and the defended $50k wall pin Friday's close just below it.
-Writes the final one-liner to entry.txt inside MAKEFUN_OUTPUT_DIR
-(falling back to /output). Standard library only, deterministic.
-"""
 import os
-from pathlib import Path
 
 ENTRY = (
-    "$49,850 Friday: Deribit's 31k BTC expiry drags toward $52,000 max pain, "
-    "but $238M ETF outflows and the $50k wall pin it just below—$50k calls die worthless."
+    "$44,800 by Friday: Dec 18's Bank of Japan hike follows FBTC's $121.4M "
+    "exit, forcing the 67.7% long crowd through $46,500 into liquidation; "
+    "wrong above $50,272."
 )
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
